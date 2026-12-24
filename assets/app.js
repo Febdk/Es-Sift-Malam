@@ -315,7 +315,7 @@
         text: dynamicQris,
         width: 200,
         height: 200,
-        colorDark: "#0f172a",
+        colorDark: "#000000",
         colorLight: "#ffffff",
         correctLevel: window.QRCode.CorrectLevel.M
       });
@@ -351,24 +351,130 @@
     showToast("Nominal " + formatRp(totalPrice) + " disalin!");
   }
 
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
   function downloadQRIS() {
     var container = $("qrisCanvasContainer");
-    var canvas = container.querySelector("canvas");
-    var img = container.querySelector("img");
-    var dataUrl = "";
-    if (canvas) dataUrl = canvas.toDataURL("image/png");
-    else if (img && img.src) dataUrl = img.src;
+    var source = container.querySelector("canvas") || container.querySelector("img");
 
-    if (!dataUrl) {
+    if (!source) {
       showToast("QR Code belum siap diunduh.");
       return;
     }
+
     var summary = getCartSummary();
+    var buyerName = ($("buyerName") && $("buyerName").value.trim()) || "";
+
+    var W = 640;
+    var H = 840;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext("2d");
+
+    // Background luar
+    ctx.fillStyle = "#F1F5F9";
+    ctx.fillRect(0, 0, W, H);
+
+    // Kartu putih utama
+    var pad = 28;
+    var cardW = W - pad * 2;
+    var cardH = H - pad * 2;
+    ctx.save();
+    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = "#FFFFFF";
+    roundRectPath(ctx, pad, pad, cardW, cardH, 28);
+    ctx.fill();
+    ctx.restore();
+
+    // Header gradient hijau emerald
+    ctx.save();
+    roundRectPath(ctx, pad, pad, cardW, 176, 28);
+    ctx.clip();
+    var grad = ctx.createLinearGradient(pad, pad, pad + cardW, pad + 176);
+    grad.addColorStop(0, "#10B981");
+    grad.addColorStop(1, "#059669");
+    ctx.fillStyle = grad;
+    ctx.fillRect(pad, pad, cardW, 176);
+
+    // Aksen lingkaran dekoratif di header
+    ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
+    ctx.beginPath();
+    ctx.arc(pad + cardW - 24, pad + 20, 74, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(pad + cardW - 90, pad + 166, 46, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Tutup sudut bawah header agar rata
+    ctx.fillStyle = grad;
+    ctx.fillRect(pad, pad + 148, cardW, 28);
+
+    // Teks header: Nama Toko & Total
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(236, 253, 245, 0.92)";
+    ctx.font = "700 18px Inter, 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(STORE_NAME.toUpperCase() + "  ·  QRIS OTOMATIS", W / 2, pad + 52);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 46px Inter, 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(formatRp(summary.totalPrice), W / 2, pad + 112);
+
+    ctx.fillStyle = "rgba(236, 253, 245, 0.9)";
+    ctx.font = "500 16px Inter, 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(
+      buyerName ? "Pemesan: " + buyerName + "  ·  " + summary.totalQty + " item" : summary.totalQty + " item pesanan",
+      W / 2,
+      pad + 148
+    );
+
+    // Area QR Code dengan quiet zone putih luas (margin >= 60px)
+    var qrSize = 400;
+    var qrX = (W - qrSize) / 2;
+    var qrY = pad + 224;
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(qrX - 48, qrY - 36, qrSize + 96, qrSize + 72);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(source, qrX, qrY, qrSize, qrSize);
+
+    // Garis pemisah putus-putus di bawah QR
+    var footerY = qrY + qrSize + 52;
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(pad + 36, footerY);
+    ctx.lineTo(W - pad - 36, footerY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Footer info
+    ctx.fillStyle = "#059669";
+    ctx.font = "700 17px Inter, 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("Nominal otomatis terkunci saat di-scan", W / 2, footerY + 42);
+
+    ctx.fillStyle = "#64748B";
+    ctx.font = "500 15px Inter, 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("BCA · Mandiri · BRI · DANA · GoPay · OVO · ShopeePay", W / 2, footerY + 72);
+
+    var dataUrl = canvas.toDataURL("image/png");
     var link = document.createElement("a");
     link.href = dataUrl;
     link.download = "QRIS-" + STORE_NAME.replace(/\s+/g, "-") + "-" + summary.totalPrice + ".png";
     link.click();
-    showToast("Gambar QRIS berhasil diunduh!");
+    showToast("Kartu QRIS berhasil diunduh!");
   }
 
   function confirmToWhatsApp() {
