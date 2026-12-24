@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Es Emoon — Pesan Online QRIS Dinamis</title>
+  <meta name="description" content="Pesan es segar dan jajanan online. Pilih menu, bayar pakai QRIS dinamis, dan konfirmasi langsung ke WhatsApp." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. STICKY HEADER: Pencarian & Keranjang -->
+    <header class="site-header">
+      <div class="header-top">
+        <search class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari es segar atau jajanan..."
+            aria-label="Cari produk"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Hapus pencarian" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </search>
+
+        <button type="button" id="headerCartBtn" class="icon-pill cart-pill" aria-label="Keranjang Belanja">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span id="headerCartBadge" class="cart-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <!-- Tab Kategori Horizontal -->
+      <nav class="category-tabs no-scrollbar" id="categoryTabs" aria-label="Kategori produk"></nav>
+    </header>
+
+    <!-- 2. BANNER PROMO -->
+    <section class="banner-wrap">
+      <div class="promo-banner">
+        <div class="promo-circle promo-circle-1" aria-hidden="true"></div>
+        <div class="promo-circle promo-circle-2" aria-hidden="true"></div>
+        <div class="promo-content">
+          <div class="promo-copy">
+            <div class="store-badge">
+              <span class="store-dot" aria-hidden="true"></span>
+              <span id="storeNameBanner">Es Emoon</span>
+            </div>
+            <h1>Pesan Online, Bayar Pakai<br />QRIS Tanpa Ribet!</h1>
+            <p>Nominal otomatis terkunci &amp; langsung konfirmasi WA.</p>
+          </div>
+          <div class="promo-icon" aria-hidden="true">🧊</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GRID PRODUK 2 KOLOM -->
+    <main class="main-content">
+      <div class="section-meta">
+        <h2 id="sectionTitle">Semua Produk</h2>
+        <span id="productCount">17 produk</span>
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-emoji" aria-hidden="true">🔍</div>
+        <p class="empty-title">Produk tidak ditemukan</p>
+        <p class="empty-sub">Coba cari kata kunci lain seperti "es" atau "roti".</p>
+        <button type="button" id="resetSearchBtn" class="btn-soft-emerald">Reset Pencarian</button>
+      </div>
+    </main>
+
+    <!-- 4. FLOATING BOTTOM CHECKOUT BAR -->
+    <div id="floatingCartBar" class="floating-cart-bar" hidden>
+      <div class="floating-cart-inner">
+        <div class="floating-cart-left">
+          <div class="floating-qty" id="floatingCartQty">0</div>
+          <div class="floating-total-wrap">
+            <p class="floating-label">Total Belanja</p>
+            <p class="floating-total" id="floatingCartTotal">Rp0</p>
+          </div>
+        </div>
+        <button type="button" id="floatingCheckoutBtn" class="btn-checkout">
+          <span>Checkout</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. DIALOG KERANJANG & RINCIAN PESANAN -->
+  <dialog id="cartDialog" class="sheet-dialog" closedby="any" aria-labelledby="cartDialogTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="sheet-head">
+        <div>
+          <h3 id="cartDialogTitle">Keranjang Belanja</h3>
+          <p>Cek lagi pesananmu sebelum buat QRIS</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-dialog="cartDialog" aria-label="Tutup keranjang">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <div id="cartItemsList" class="cart-items-list"></div>
+
+        <div id="buyerFormSection" class="buyer-form">
+          <div class="form-field">
+            <label for="buyerName">Nama Pemesan <span class="opt">(opsional)</span></label>
+            <input type="text" id="buyerName" placeholder="Misal: Mas Budi / Kak Rani" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="buyerNote">Catatan Pesanan <span class="opt">(opsional)</span></label>
+            <input type="text" id="buyerNote" placeholder="Misal: Es batu dikit, antar ke kamar" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cartSheetFooter" class="sheet-foot">
+        <div class="sheet-total-row">
+          <span>Total Pembayaran</span>
+          <strong id="sheetTotalPrice">Rp0</strong>
+        </div>
+        <button type="button" id="createQrisBtn" class="btn-emerald-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          <span>Buat QRIS Dinamis &amp; Bayar</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 6. DIALOG PEMBAYARAN QRIS DINAMIS -->
+  <dialog id="qrisDialog" class="sheet-dialog" closedby="any" aria-labelledby="qrisDialogTitle">
+    <div class="sheet-panel sheet-panel-tall">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="sheet-head">
+        <div>
+          <h3 id="qrisDialogTitle">Pembayaran QRIS Dinamis</h3>
+          <p class="text-emerald">Nominal otomatis terkunci saat di-scan</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-dialog="qrisDialog" aria-label="Tutup pembayaran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body qris-body">
+        <div class="nominal-card">
+          <div>
+            <p class="nominal-label">Total yang Harus Dibayar</p>
+            <p class="nominal-value" id="qrisTotalDisplay">Rp0</p>
+          </div>
+          <button type="button" id="copyNominalBtn" class="btn-copy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="qris-box">
+          <div class="qris-box-top">
+            <span>QRIS</span>
+            <span class="qris-auto-badge">OTOMATIS</span>
+          </div>
+          <div id="qrisCanvasContainer" class="qris-canvas-wrap"></div>
+          <p class="qris-note">
+            Scan pakai BCA, Mandiri, BRI, DANA, GoPay, OVO, atau ShopeePay.<br />
+            <strong>Nominal sudah otomatis terisi di aplikasi.</strong>
+          </p>
+        </div>
+
+        <div class="qris-actions">
+          <button type="button" id="downloadQrisBtn" class="btn-slate-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download QRIS
+          </button>
+
+          <button type="button" id="confirmWaBtn" class="btn-emerald-full">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z" />
+            </svg>
+            <span>Konfirmasi ke WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
