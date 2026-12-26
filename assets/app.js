@@ -12,34 +12,88 @@
   var STATIC_QRIS = String(cfg.STATIC_QRIS || "").trim();
 
   /* ---------- DAFTAR MENU (edit / tambah di sini, ganti URL foto di `image`) ---------- */
+  var IMG_BATU = "https://plus.unsplash.com/premium_photo-1692670296309-647dc4751c27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
+  var IMG_GOODDAY = "https://down-id.img.susercontent.com/file/2f859ecb38b836da4ad599415fa21a38";
+  var IMG_SIRUP = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvvQBunQTY63VkohvBQojcIQvb7qxm3FHw5VuWUJW5Mw&s=10";
+  var IMG_KARAMPUL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo5l766ZeQrIgg57muZKrIg0aQWBzCxPpK76up0ws5PA&s=10";
+  var IMG_JERUK = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoGg5Xa8eunPzARFp4fDc_pVvAF7rZgGR7X0o6NHlPmg&s";
+  var IMG_NESCAFE = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIPCLbVGRTgw1MXBIwg2Sak0fLm_pZIh8-0TsYqNCo8w&s=10";
+  var IMG_TEH_TARIK = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnX-uKgr-HDpYNXJEEH3DkYjLi8PsrwRg0r6PAqyVavw&s=10";
+  var IMG_SUSU_BUBUK = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp71SvvqkXdYIzan7kJ6erlrEl8qfuTZdzJiXLx0LAMQ&s=10";
+  var IMG_SUSU_SKM = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX863YS_iVa_haLSPt6MYBZokLWy3E8DpsAc6gOvHC5Q&s=10";
+  var IMG_Josu = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQblHX9Ixs8vDqAMvBl2J1QVEdjTFy3K17d1TX6CLCVng&s=10";
+  var IMG_Milo = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrVSKN5p0pHNgwPIesKfr5e96dPHoFet7IQvxRKGZptw&s=10";
+  var IMG_Bang_Bang = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT24ZsHsSzMBF2XVaTQLW_sebpmx9Ynranr1_xYwH5BYw&s=10";
+  var IMG_KOPI = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThmJqPZlRqCbEGdhjrzC_OVdVcWrKNK7zgFIGi4gmzrA&s=10";
+  var IMG_KuSU = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ11mUwm8FgJPVoSCvcuDuEiLY8B7WKYpF9SlmJI6Blag&s=10";
+  var IMG_TEH = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3-RK_MRoi2W3rZ6MsyzbcEBZKNEBAwJXS9AW8_i9brw&s=10";
+  var IMG_CAMPUR = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGCFSbLJhxtHq-wM5fK4L0xkQxyNnNUt4xNMp-aFD3Nw&s=10";
+  var IMG_AIR_Aqua = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvP18PX29BHNCBDTOqjyEGx1ifu2WOg4QCWX2Aon1gyw&s=10";
+  var IMG_AIR_LeMineral = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRylDVi1P-JcQ-4gQmQYG7cC5nPicsEtG79XubWgP-VLg&s";
+  var IMG_RotSisir = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGN1mr8zX1f2T7MDMERz0qCoixwlFdOTIhRNOTPYGC7g&s=10";
+  var IMG_RotiAoka = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcResE_HF47B5TMUEhuta0r7xOB2QiKm-Sjc0ymbuj3BGw&s=10";
+  var IMG_RotiBonita = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSFXU_tZCjDTj0yAyrQq03BdoD7YwrRLviLMpulXL2Xg&s=10";
+  var IMG_RotiAbon = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5fPZ7USkMVu2LzJ4b2MhNscd-YUZVSxEjWi85QC9u-w&s=10";
+  var IMG_BrowniesKu = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvdB5-3o7MbrHfVxffXmO5tgaZTMzrZI4h5o1DTygT7A&s=10";
+  var IMG_Biskitop = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxn_7KWYM12EwmxmyhdXckr1tO1bxzMBdXzWqZ9U0cTQ&s";
+  var IMG_Nabati = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTIMHs_IzD9TxdYmTNqeSrmSMhB0nT_pgYyA43Ao-3VA&s";
+  var IMG_Kacangtelor = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUCWccJX6KVJDdB-sJoLla57fYMXS2XLSqwN0lRZU2gQ&s=10";
+  var IMG_Marneg = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKhp9qsKhfNpX3UwbI8ND623rHkNx2zw71ZmPkQL67Ww&s=10";
+  var IMG_KripikTelo = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQyhnBcOxbVI_rsSFLBAAFrc9on8GcbqWUq-xQFpqmYA&s=10";
+  var IMG_KripikSingkong = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAIqAgzMDEeAAv9MoAzV1GGozsD-oBO1qAGonXm859WA&s=10";
+  var IMG_KrupukUdang = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWcQ9gvmpiRWmzngrafK9q_8hyqQwLR_aemb2xGJafrA&s=10";
+  var IMG_KrupukOranye = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT19mG9Dbblccsdb16_xo9Vrm9KyHz3chyNjulEE75W8w&s=10";
+  var IMG_Lanteng = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSClzvcxp-WALY4Hp2zQDU5bEdyQjaToz0K9bjHvPL81A&s=10";
+  
+
   var PRODUCTS = [
-    // Kategori: Minuman Es
-    { id: "es-batu", category: "Minuman Es", name: "Es Batu", price: 1000, image: "https://plus.unsplash.com/premium_photo-1692670296309-647dc4751c27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", icon: "🧊", thumb: "thumb-sky" },
-    { id: "es-goodday", category: "Minuman Es", name: "Es Good Day", price: 5000, image: "https://down-id.img.susercontent.com/file/2f859ecb38b836da4ad599415fa21a38", icon: "🥤", thumb: "thumb-amber" },
-    { id: "es-sirup", category: "Minuman Es", name: "Es Sirup", price: 5000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvvQBunQTY63VkohvBQojcIQvb7qxm3FHw5VuWUJW5Mw&s=10", icon: "🍧", thumb: "thumb-rose" },
-    { id: "es-karampul", category: "Minuman Es", name: "Es Karampul", price: 4500, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo5l766ZeQrIgg57muZKrIg0aQWBzCxPpK76up0ws5PA&s=10", icon: "🍹", thumb: "thumb-fuchsia" },
-    { id: "es-jeruk", category: "Minuman Es", name: "Es Jeruk", price: 5000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoGg5Xa8eunPzARFp4fDc_pVvAF7rZgGR7X0o6NHlPmg&s", icon: "🍊", thumb: "thumb-orange" },
-    { id: "es-nescaffe", category: "Minuman Es", name: "es-nescaffe", price: 5000, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=80", icon: "🍋", thumb: "thumb-yellow" },
-    { id: "es-teh-tarik", category: "Minuman Es", name: "Es Teh Tarik", price: 4500, image: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=400&q=80", icon: "🧋", thumb: "thumb-warm" },
-    { id: "es-susu-putih", category: "Minuman Es", name: "Es Susu Bubuk Putih", price: 6000, image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80", icon: "🥛", thumb: "thumb-blue" },
-    { id: "es-susu-coklat", category: "Minuman Es", name: "Es Susu Bubuk Coklat", price: 6000, image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=400&q=80", icon: "🍫", thumb: "thumb-stone" },
-    { id: "es-nescafe", category: "Minuman Es", name: "Es Nescafe 3in1", price: 7000, image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80", icon: "☕", thumb: "thumb-coffee" },
+    // 1. Kategori: Minuman (Seduhan & Es)
+    { id: "jeruk", category: "Minuman", name: "Jeruk", price: 5000, variants: ["Es", "Anget"], image: IMG_JERUK, icon: "🍊", thumb: "thumb-orange" },
+    { id: "teh", category: "Minuman", name: "Teh", price: 4000, variants: ["Es", "Anget"], image: IMG_TEH, icon: "🍵", thumb: "thumb-yellow" },
+    { id: "teh-karampul", category: "Minuman", name: "Teh Karampul", price: 4500, variants: ["Es", "Anget"], image: IMG_KARAMPUL, icon: "🍋", thumb: "thumb-fuchsia" },
+    { id: "es-teh-tarik", category: "Minuman", name: "Es Teh Tarik", price: 5000, image: IMG_TEH_TARIK, icon: "🧋", thumb: "thumb-warm" },
+    { id: "es-sirup", category: "Minuman", name: "Es Sirup", price: 5000, image: IMG_SIRUP, icon: "🍧", thumb: "thumb-rose" },
+    { id: "es-campur", category: "Minuman", name: "Es Campur", price: 6000, image: IMG_CAMPUR, icon: "🍨", thumb: "thumb-rose" },
+    { id: "goodday", category: "Minuman", name: "Good Day", price: 5000, variants: ["Es", "Anget"], image: IMG_GOODDAY, icon: "🥤", thumb: "thumb-amber" },
+    { id: "nescafe", category: "Minuman", name: "Nescafe (3in1 / Double)", price: 5500, variants: ["Es", "Anget"], image: IMG_NESCAFE, icon: "☕", thumb: "thumb-coffee" },
+    { id: "kopi-hitam", category: "Minuman", name: "Kopi Hitam", price: 4000, variants: ["Es", "Anget"], image: IMG_KOPI, icon: "☕", thumb: "thumb-stone" },
+    { id: "abc-klepon", category: "Minuman", name: "ABC Klepon", price: 5000, variants: ["Es", "Anget"], image: IMG_TEH_TARIK, icon: "🍡", thumb: "thumb-emerald" },
+    { id: "beng-beng", category: "Minuman", name: "Beng-Beng", price: 5500, variants: ["Es", "Anget"], image: IMG_Bang_Bang, icon: "🍫", thumb: "thumb-amber" },
+    { id: "es-milo", category: "Minuman", name: "Es Milo", price: 6000, image: IMG_Milo, icon: "🍫", thumb: "thumb-stone" },
+    { id: "susu-skm", category: "Minuman", name: "Susu Kental Manis (SKM)", price: 6000, variants: ["Es", "Anget"], image: IMG_SUSU_SKM, icon: "🥛", thumb: "thumb-blue" },
+    { id: "es-susu-putih", category: "Minuman", name: "Es Susu Bubuk Putih", price: 5000, image: IMG_SUSU_BUBUK, icon: "🥛", thumb: "thumb-blue" },
+    { id: "es-susu-coklat", category: "Minuman", name: "Es Susu Bubuk Coklat", price: 5000, image: IMG_SUSU_BUBUK, icon: "🍫", thumb: "thumb-stone" },
+    { id: "es-kuku-bima", category: "Minuman", name: "Es Kuku Bima", price: 5000, image: IMG_KuSU , icon: "🍇", thumb: "thumb-fuchsia" },
+    { id: "es-josu", category: "Minuman", name: "Es Josu (Extra Joss Susu)", price: 7000, image: IMG_Josu, icon: "⚡", thumb: "thumb-yellow" },
+    { id: "es-batu", category: "Minuman", name: "Es Batu", price: 1000, image: IMG_BATU, icon: "🧊", thumb: "thumb-sky" },
 
-    // Kategori: Kemasan
-    { id: "le-minerale", category: "Kemasan", name: "Le Minerale", price: 3000, image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80", icon: "💧", thumb: "thumb-cyan" },
-    { id: "larutan", category: "Kemasan", name: "Larutan / Adem Sari", price: 4500, image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80", icon: "🧃", thumb: "thumb-emerald" },
-    { id: "aqua-besar", category: "Kemasan", name: "Aqua Besar", price: 6000, image: "https://images.unsplash.com/photo-1616118132534-381148898bb4?auto=format&fit=crop&w=400&q=80", icon: "🧴", thumb: "thumb-aqua" },
+    // 2. Kategori: Air Mineral / Botolan
+    { id: "aqua-kecil", category: "Air Mineral", name: "Aqua Kecil", price: 3000, image: IMG_AIR_Aqua, icon: "💧", thumb: "thumb-cyan" },
+    { id: "aqua-besar", category: "Air Mineral", name: "Aqua Besar", price: 6000, image: IMG_AIR_Aqua, icon: "🧴", thumb: "thumb-aqua" },
+    { id: "le-minerale", category: "Air Mineral", name: "Le Minerale", price: 3000, image: IMG_AIR_LeMineral, icon: "💧", thumb: "thumb-cyan" },
 
-    // Kategori: Jajanan
-    { id: "morning", category: "Jajanan", name: "Morning / Blabug", price: 2500, image: "https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=400&q=80", icon: "🍿", thumb: "thumb-warm" },
-    { id: "roti-sisir", category: "Jajanan", name: "Roti Sisir", price: 2500, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80", icon: "🍞", thumb: "thumb-orange" },
-    { id: "paket-tambah", category: "Jajanan", name: "Paket Tambah / Komplak", price: 6000, image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=400&q=80", icon: "🍱", thumb: "thumb-lime" },
-    { id: "jajan-mix", category: "Jajanan", name: "Jajan Mix", price: 7500, image: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=400&q=80", icon: "🍪", thumb: "thumb-cookie" }
+    // 3. Kategori: Roti & Jajanan
+    { id: "roti-sisir", category: "Roti & Jajanan", name: "Roti Sisir", price: 2500, image: IMG_RotSisir, icon: "🍞", thumb: "thumb-orange" },
+    { id: "roti-aoka", category: "Roti & Jajanan", name: "Roti Aoka", price: 2500, image: IMG_RotiAoka, icon: "🥐", thumb: "thumb-amber" },
+    { id: "roti-abon", category: "Roti & Jajanan", name: "Roti Abon", price: 3000, image: IMG_RotiAbon, icon: "🥖", thumb: "thumb-warm" },
+    { id: "roti-bonita", category: "Roti & Jajanan", name: "Roti Bonita", price: 2500, image: IMG_RotiBonita, icon: "🍞", thumb: "thumb-orange" },
+    { id: "browniesku", category: "Roti & Jajanan", name: "BrowniesKu", price: 1000, image: IMG_BrowniesKu, icone: "🍰", thumb: "thumb-stone" },
+    { id: "biskitop", category: "Roti & Jajanan", name: "Biskitop", price: 2000, image: IMG_Biskitop, icon: "🍪", thumb: "thumb-cookie" },
+    { id: "nabati", category: "Roti & Jajanan", name: "Nabati", price: 2000, image: IMG_Nabati, icon: "🧇", thumb: "thumb-amber" },
+    { id: "kacang-telur", category: "Roti & Jajanan", name: "Kacang Telur", price: 2000, image: IMG_Kacangtelor, icon: "🥜", thumb: "thumb-yellow" },
+    { id: "keripik-singkong", category: "Roti & Jajanan", name: "Keripik Singkong", price: 2000, image: IMG_KripikSingkong, icon: "🥔", thumb: "thumb-lime" },
+    { id: "telo", category: "Roti & Jajanan", name: "Telo", price: 2000, image: IMG_KripikTelo, icon: "🍠", thumb: "thumb-orange" },
+    { id: "lanting", category: "Roti & Jajanan", name: "Lanting", price: 2000, image: IMG_AIR_LeMineral, icon: "🥨", thumb: "thumb-warm" },
+    { id: "kerupuk-udang", category: "Roti & Jajanan", name: "Kerupuk Udang", price: 2000, image: IMG_KrupukUdang, icon: "🍘", thumb: "thumb-rose" },
+    { id: "kerupuk-orange", category: "Roti & Jajanan", name: "Kerupuk Orange", price: 2000, image: IMG_KrupukOranye, icon: "🍘", thumb: "thumb-orange" },
+    { id: "lanting", category: "Roti & Jajanan", name: "Lanting", price: 2000, image: IMG_Lanteng, icon: "🍘", thumb: "thumb-yellow" },
+    { id: "mareneng", category: "Roti & Jajanan", name: "Mareneng (Morning/Blabug)", priice:20000, image: IMG_Marneg, icon: "🍿", thumb: "thumb-warm" }
   ];
 
-  var CATEGORIES = ["Semua", "Minuman Es", "Kemasan", "Jajanan"];
+  var CATEGORIES = ["Semua", "Minuman", "Air Mineral", "Roti & Jajanan"];
 
   var cart = {};
+  var selectedVariant = {};
   var activeCategory = "Semua";
   var searchQuery = "";
   var toastTimer = null;
@@ -147,18 +201,30 @@
     emptyState.hidden = true;
 
     grid.innerHTML = filtered.map(function (item) {
-      var qty = cart[item.id] || 0;
+      var activeVar = item.variants ? (selectedVariant[item.id] || item.variants[0]) : "";
+      var cartKey = activeVar ? (item.id + "::" + activeVar) : item.id;
+      var qty = cart[cartKey] || 0;
       var pillClass =
-        item.category === "Minuman Es" ? "es" :
-        item.category === "Kemasan" ? "kemasan" : "jajanan";
+        item.category === "Minuman" ? "es" :
+        item.category === "Air Mineral" ? "kemasan" : "jajanan";
+
+      var variantHtml = item.variants
+        ? '<div class="variant-switch" role="group" aria-label="Pilih suhu ' + esc(item.name) + '">' +
+            item.variants.map(function (v) {
+              var isSel = activeVar === v;
+              var icon = v === "Es" ? "🧊" : "☕";
+              return '<button type="button" class="var-btn' + (isSel ? " active" : "") + '" data-var-id="' + item.id + '" data-var="' + v + '">' + icon + " " + v + "</button>";
+            }).join("") +
+          "</div>"
+        : "";
 
       var actionHtml = qty > 0
         ? '<div class="qty-control">' +
-            '<button type="button" class="qty-btn minus" data-qty-id="' + item.id + '" data-delta="-1" aria-label="Kurangi ' + esc(item.name) + '">−</button>' +
+            '<button type="button" class="qty-btn minus" data-qty-id="' + cartKey + '" data-delta="-1" aria-label="Kurangi ' + esc(item.name) + '">−</button>' +
             '<span class="qty-val">' + qty + "</span>" +
-            '<button type="button" class="qty-btn plus" data-qty-id="' + item.id + '" data-delta="1" aria-label="Tambah ' + esc(item.name) + '">+</button>' +
+            '<button type="button" class="qty-btn plus" data-qty-id="' + cartKey + '" data-delta="1" aria-label="Tambah ' + esc(item.name) + '">+</button>' +
           "</div>"
-        : '<button type="button" class="btn-add" data-qty-id="' + item.id + '" data-delta="1">+ Tambah</button>';
+        : '<button type="button" class="btn-add" data-qty-id="' + cartKey + '" data-delta="1">+ Tambah</button>';
 
       var thumbHtml = item.image
         ? '<img class="product-img" src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">' +
@@ -175,6 +241,7 @@
             "<div>" +
               '<h3 class="product-name">' + esc(item.name) + "</h3>" +
               '<p class="product-price">' + formatRp(item.price) + "</p>" +
+              variantHtml +
             "</div>" +
             actionHtml +
           "</div>" +
@@ -188,15 +255,18 @@
     var totalQty = 0;
     var totalPrice = 0;
     var items = [];
-    Object.keys(cart).forEach(function (id) {
-      var qty = cart[id];
-      var product = PRODUCTS.find(function (p) { return p.id === id; });
+    Object.keys(cart).forEach(function (cartKey) {
+      var qty = cart[cartKey];
+      var parts = cartKey.split("::");
+      var baseId = parts[0];
+      var variant = parts[1] || "";
+      var product = PRODUCTS.find(function (p) { return p.id === baseId; });
       if (product && qty > 0) {
         totalQty += qty;
         totalPrice += product.price * qty;
         items.push({
-          id: product.id,
-          name: product.name,
+          id: cartKey,
+          name: variant ? (product.name + " (" + variant + ")") : product.name,
           price: product.price,
           image: product.image,
           icon: product.icon,
@@ -544,6 +614,12 @@
     });
 
     $("productGrid").addEventListener("click", function (e) {
+      var varBtn = e.target.closest("[data-var-id]");
+      if (varBtn) {
+        selectedVariant[varBtn.getAttribute("data-var-id")] = varBtn.getAttribute("data-var");
+        renderProducts();
+        return;
+      }
       var btn = e.target.closest("[data-qty-id]");
       if (!btn) return;
       updateQty(btn.getAttribute("data-qty-id"), parseInt(btn.getAttribute("data-delta"), 10));
