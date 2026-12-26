@@ -83,7 +83,6 @@
     { id: "kacang-telur", category: "Roti & Jajanan", name: "Kacang Telur", price: 2000, image: IMG_Kacangtelor, icon: "🥜", thumb: "thumb-yellow" },
     { id: "keripik-singkong", category: "Roti & Jajanan", name: "Keripik Singkong", price: 2000, image: IMG_KripikSingkong, icon: "🥔", thumb: "thumb-lime" },
     { id: "telo", category: "Roti & Jajanan", name: "Telo", price: 2000, image: IMG_KripikTelo, icon: "🍠", thumb: "thumb-orange" },
-    { id: "lanting", category: "Roti & Jajanan", name: "Lanting", price: 2000, image: IMG_AIR_LeMineral, icon: "🥨", thumb: "thumb-warm" },
     { id: "kerupuk-udang", category: "Roti & Jajanan", name: "Kerupuk Udang", price: 2000, image: IMG_KrupukUdang, icon: "🍘", thumb: "thumb-rose" },
     { id: "kerupuk-orange", category: "Roti & Jajanan", name: "Kerupuk Orange", price: 2000, image: IMG_KrupukOranye, icon: "🍘", thumb: "thumb-orange" },
     { id: "lanting", category: "Roti & Jajanan", name: "Lanting", price: 2000, image: IMG_Lanteng, icon: "🍘", thumb: "thumb-yellow" },
